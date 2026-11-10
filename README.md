@@ -2,46 +2,30 @@
 [![BEE2.4 Releases](https://img.shields.io/github/downloads/BEEmod/BEE2.4/total.svg?label=App)](https://github.com/BEEmod/BEE2.4/releases)
 [![Discord Server](https://img.shields.io/discord/293435914598744064?color=%235865F2&label=Discord)](https://discord.gg/hnGFJrz)
 
-### Please read the [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md) and [FAQ](https://github.com/BEEmod/BEE2-items/wiki/FAQ) before opening an issue.
-
 ![BEE2 Icon](https://raw.githubusercontent.com/BEEmod/BEE2.4/master/BEE2.ico)
-# BEE2.4 Default Pack
-This is the default set of packages for the [BEE2.4](https://github.com/BEEmod/BEE2.4). Packages contain resources for BEE2.4, such as items or styles.
+# BEE2.4 Packages
+This is the default set of packages for the [BEE2.4](https://github.com/BEEmod/BEE2.4). These contain the definitions for the items, styles, etc. as well as any custom assets used by them.
+
+[Discussion Forums](https://github.com/BEEmod/BEE2-items/discussions)
+[Discord Server](https://discord.gg/hnGFJrz)
 
 ## Download and Use
 
-1. Download the BEE2.4 app and compiler from [here](https://github.com/BEEmod/BEE2.4/releases).
-    - If you are using Windows 7 or a 32-bit system, you'll need to download version 4.45.2 or earlier as newer versions no longer support these.
-2. Download the default pack from [here](https://github.com/BEEmod/BEE2-items/releases). Make sure to get the same version as the application, otherwise you may encounter errors.
-3. Extract the application zip to anywhere on your computer.
-4. Extract the contents of the default pack zip to the application folder you just extracted.
-5. To launch BEE2.4, go to the extracted folder and open `BEE2.exe`.
-6. Once opened, select the game you want BEE2.4 to modify.
+These packages are useless without the BEE2 application [installed](https://github.com/BEEmod/BEE2.4#download-and-use), so do that first.
 
-You can add another game using `File > Add Game`. BEE2.4 is currently only compatible with Portal 2 and Aperture Tag.
-To remove a game, use `File > Uninstall from Selected Game`. As well as unmounting it from BEE2.4, this will also remove all BEE2.4-related resources from the game and reset the Puzzlemaker to the default items and style for that game.
+By default, packages are loaded from a `packages/` subfolder located wherever BEE2.4 is installed, so the contents of the [latest release](https://github.com/BEEmod/BEE2-items/releases) should be placed there. User-created packages can also be placed in this directory and will be loaded automatically.
 
-### Development builds
+## Technical Info
 
-These are instructions to install the development version of the default pack. This will allow you to access features directly from GitHub branches such as `dev`, instead of having to wait for a release to be made. However, this version may be unstable. Therefore, it is recommended that you use the release version unless you are developing custom content.
+### Running development packages
+While the packages are distributed as `.bee_pack` (renamed ZIP) files inside releases, the app also has the ability to load packages from unpacked folders for development purposes.
 
-For some things to work correctly, you may need to use this with the development version of the application/compiler. Instructions for how to install this can be found [here](https://github.com/BEEmod/BEE2.4#build-from-source-advanced-for-adding-to-bee24-program-windows).
+If you clone a copy of this repository to your computer, BEE2.4 can load the packages directly from the clone if the package folder location is pointed to it. You can change this location through the BEE2 config file, which is located at `%appdata%/BEEMOD2/config/config.cfg` on Windows or `~/.config/BEEMOD2/config/config.cfg` on Linux. Use this when making changes for pull requests, etc. 
 
-1. If you don't already have one, download and install a Git client such as [GitHub Desktop](https://desktop.github.com/), or [command-line Git](https://git-scm.com/).
-2. Clone this repository to your computer. If you are using GitHub Desktop, this can be done with the green "download" button at the top of this page.
-3. Once it is finished, select the branch you want to sync changes from. `master`, the default branch, is the release version. `dev` contains features which will be in the next update. There are also various other branches available, for testing different features.
-4. Open `%appdata%/BEEMOD2/config/config.cfg` in a text editor. <!--TODO: Where are these files/directories located on Mac?-->
-5. Set the package directory to the `packages` folder within your cloned repository folder. If using GitHub Desktop, this will default to `C:\Users\<yourname>\Documents\GitHub\BEE2-items\packages`.
-6. Open the BEE2.4 application. If it works, your files will be equal to the files of the branch you selected.
+Note that BEEmod will force a full copy of all resources on every export while unzipped packages are present, so you might not want to keep it this way when using BEE normally.
 
-To continue recieving the latest changes, you must regularly pull commits from the repository in your Git client. For GitHub Desktop, this is done using the "Pull origin" option at the top of the app.
+Also, if you use packages from the `dev` branch with a regular release build of BEEmod, you might encounter errors due to unimplemented/changed features. In this case you will need to either [build from source](https://github.com/BEEmod/BEE2.4#building-from-source) or use a [CI build](https://github.com/BEEmod/BEE2.4/actions/workflows/build.yml). On that note, if you just want to use upcoming features early and aren't interested in developing new content, you're probably better off using [CI build packages](https://github.com/BEEmod/BEE2-items/actions/workflows/build.yml) as well.
 
-## Additional Information
+### Additional Information
 
-- Anything that is placed in the folders `Portal 2/bee2` and `Portal 2/sdk_content/maps/instances/bee2` will be deleted when exporting from BEE2.4 If you are developing custom packages, you can enable the setting *Preserve Game Directories* to disable copying resources. Don't forget to turn the option back off once you've copied the files back into the packages.
-- BEE2.4 will crash if you are exporting while another folder or file is open that is important to the BEE2.4 compilation process.
-- It is recommended to keep backups of the following Portal 2 folders: `sdk_content`, `portal2_dlc2`, and `bin`, just in case you need to restore your Portal 2 files.
-
-The [wiki](https://github.com/BEEmod/BEE2-items/wiki) contains more in-depth explanations of items and styles, as well as development guides. The wiki is missing a lot of content, you can help by contributing to it.
-
-If you have a question about BEE2.4, check the [FAQ](https://github.com/BEEmod/.github/blob/master/FAQ.md) or ask on [Discord](https://discord.gg/hnGFJrz). Please do not open an issue to ask a question.
+Anything that is placed in the folders `Portal 2/bee2` and `Portal 2/sdk_content/maps/instances/bee2` will be deleted when exporting from BEE2.4 If you are developing custom packages, you can enable the setting *Preserve Game Directories* to disable copying resources. **Do not enable this option unless you are developing new content, it will cause compiling to break after installing new packages or updates.**
