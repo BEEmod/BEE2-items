@@ -24,24 +24,24 @@ jobs:
       # Use the tag if created there, dev each week, or what's specified when done manually.
       - name: Checkout tag
         if: github.event_name == 'create'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.event.ref }}
 
       - name: Checkout dev
         if: github.event_name == 'schedule'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: 'dev'
 
       - name: Checkout reference
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ inputs.source }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.12
           cache: 'pip'
@@ -67,7 +67,7 @@ jobs:
           echo "RETENTION=8" >> "$GITHUB_ENV"
 
       - name: Packages upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTI_NAME }}
           path: ./zips/
